@@ -14,35 +14,27 @@ class Solution {
         {
             return head;
         }
-        ListNode dummy=new ListNode(-1);
         ListNode p=head;
         ListNode q=head.next;
-    
-        ListNode j=dummy;
-        ListNode f=new ListNode(p.val);
-        dummy.next=f; 
-        j=f;
-               
+
         while(q!=null)
         {
-            if(p.val==q.val)
+            if(p.val!=q.val)
+
             {
-                q=q.next;
+                p.next=q;
                 p=p.next;
+                q=q.next;
             }
             else
             {
-                ListNode t=new ListNode(q.val);
-                j.next=t;
-                j=j.next;
-                q=q.next;
-                p=p.next;
                 
+                q=q.next;
             }
-
-
         }
-        return dummy.next;
+        p.next=null;
+        return head;
+       
 
     }
 }
