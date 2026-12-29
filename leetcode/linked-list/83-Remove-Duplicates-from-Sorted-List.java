@@ -17,7 +17,7 @@ class Solution {
         ListNode dummy=new ListNode(-1);
         ListNode p=head;
         ListNode q=head.next;
-        ListNode dummyhead=dummy;
+    
         ListNode j=dummy;
         ListNode f=new ListNode(p.val);
         dummy.next=f; 
@@ -42,7 +42,7 @@ class Solution {
 
 
         }
-        return dummyhead.next;
+        return dummy.next;
 
     }
 }
